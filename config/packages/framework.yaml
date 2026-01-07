@@ -13,3 +13,7 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+        cache:
+            # Using Array Cache Adapter - useful for testing purposes
+            # contents are stored in memory and not persisted outside the running PHP process
+            app: cache.adapter.array
