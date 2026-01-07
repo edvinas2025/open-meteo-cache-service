@@ -8,5 +8,26 @@ Open Metro API and employee dashboard
 - The endpoint cache the result from the API call for 5 minutes, returning the cached results if it has them
 
 ## Why are we creating this service
-- The idea is that by adding in this caching layer the business can avoid paying for a commercial license for the Open Metro API.
+- The idea is that by adding in this caching layer the business can avoid paying for a commercial license for the Open Meteo API.
 - This is also a required task from Cancer Research UK for the interview.
+
+## Run it locally
+From the repository root:
+
+```bash
+composer install
+php -S localhost:8000 -t public
+```
+Alternatively using symfony CLI start server
+```bash
+composer install
+symfony server:start
+```
+Then call:
+
+```bash
+curl http://localhost:8000/forecast
+```
+## Key files
+- `src/Service/OpenMeteoClient.php` contains the cache + API call.
+- `src/Controller/ForecastController.php` defines the public endpoint.
